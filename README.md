@@ -29,7 +29,7 @@ The original also claimed "recognition from local and national media outlets". T
 
 ### Claude (web, desktop and mobile apps)
 
-1. Download `ai-tells-editor.zip` from the [latest release](https://github.com/Tahasinur/ai-tells-editor-skill/releases/latest).
+1. Download [`ai-tells-editor.zip`](https://github.com/Tahasinur/ai-tells-editor-skill/raw/main/dist/ai-tells-editor.zip) from the `dist` folder.
 2. In Claude, open **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**.
 3. Upload the ZIP.
 
@@ -47,7 +47,7 @@ To use it in one project only, copy the folder into that project's `.claude/skil
 ### Building the ZIP yourself
 
 ```bash
-zip -r ai-tells-editor.zip ai-tells-editor -x 'ai-tells-editor/evals/*'
+zip -r dist/ai-tells-editor.zip ai-tells-editor -x 'ai-tells-editor/evals/*'
 ```
 
 Claude expects the `ai-tells-editor/` folder at the top level of the ZIP, with `SKILL.md` inside it.
@@ -84,6 +84,7 @@ ai-tells-editor/
 ├── references/signs-catalog.md   every sign: watch-words, cause, fix, a before/after example
 ├── scripts/scan_tells.py         the pattern scanner
 └── evals/                        three test cases with 17 checks
+dist/ai-tells-editor.zip          the skill packaged for upload to Claude
 LICENSE                           MIT, for everything except the catalogue
 LICENSE-CATALOG.md                CC BY-SA 4.0 terms and attribution for the catalogue
 ```

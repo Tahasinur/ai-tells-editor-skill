@@ -5,3 +5,4 @@ ai-tells-editor/evals/results/
 *-workspace/
 *.zip
 *.skill
+!dist/ai-tells-editor.zip
