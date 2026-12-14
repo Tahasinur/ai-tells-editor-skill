@@ -1,5 +1,7 @@
 # ai-tells-editor
 
+[![skills.sh](https://skills.sh/b/Tahasinur/ai-tells-editor-skill)](https://skills.sh/Tahasinur/ai-tells-editor-skill)
+
 A Claude skill that edits AI-drafted text so it reads like careful human writing. It is built on Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), which WikiProject AI Cleanup compiled from real chatbot edits.
 
 The skill treats each tell as a symptom. "Stands as a testament to" usually marks a missing fact, "associated with" a relationship nobody confirmed, and a stray `:contentReference[oaicite:0]` a paste from ChatGPT. So it doesn't hunt for synonyms of "delve". It removes the leftovers, cuts or grounds claims that nothing supports, and asks you for the specifics only you have. It never invents facts or sources.
@@ -27,6 +29,14 @@ The original also claimed "recognition from local and national media outlets". T
 
 ## Install
 
+### Any agent, with the skills CLI
+
+```bash
+npx skills add Tahasinur/ai-tells-editor-skill
+```
+
+This installs the skill into Claude Code and other agents that support Agent Skills. The skill is listed on [skills.sh](https://skills.sh/Tahasinur/ai-tells-editor-skill).
+
 ### Claude (web, desktop and mobile apps)
 
 1. Download [`ai-tells-editor.zip`](https://github.com/Tahasinur/ai-tells-editor-skill/raw/main/dist/ai-tells-editor.zip) from the `dist` folder.
@@ -39,7 +49,7 @@ Skills need code execution turned on. Anthropic's help article [Use skills in Cl
 
 ```bash
 git clone https://github.com/Tahasinur/ai-tells-editor-skill.git
-cp -r ai-tells-editor-skill/ai-tells-editor ~/.claude/skills/
+cp -r ai-tells-editor-skill/skills/ai-tells-editor ~/.claude/skills/
 ```
 
 To use it in one project only, copy the folder into that project's `.claude/skills/` instead.
@@ -47,7 +57,8 @@ To use it in one project only, copy the folder into that project's `.claude/skil
 ### Building the ZIP yourself
 
 ```bash
-zip -r dist/ai-tells-editor.zip ai-tells-editor -x 'ai-tells-editor/evals/*'
+cd skills
+zip -r ../dist/ai-tells-editor.zip ai-tells-editor -x 'ai-tells-editor/evals/*'
 ```
 
 Claude expects the `ai-tells-editor/` folder at the top level of the ZIP, with `SKILL.md` inside it.
@@ -67,9 +78,9 @@ The last kind of request gets a short report and no rewrite.
 `scripts/scan_tells.py` works without Claude. It needs Python 3.8 or later and nothing outside the standard library.
 
 ```bash
-python ai-tells-editor/scripts/scan_tells.py draft.txt --medium plain
-python ai-tells-editor/scripts/scan_tells.py article.wiki --medium wiki
-cat post.md | python ai-tells-editor/scripts/scan_tells.py - --medium markdown --json
+python skills/ai-tells-editor/scripts/scan_tells.py draft.txt --medium plain
+python skills/ai-tells-editor/scripts/scan_tells.py article.wiki --medium wiki
+cat post.md | python skills/ai-tells-editor/scripts/scan_tells.py - --medium markdown --json
 ```
 
 `--medium` tells it where the text will live, which changes what counts as a problem: Markdown is fine in a README and wrong in wikitext. The report sorts hits into five tiers, from artifacts that should always go down to weak signals, and gives line numbers, density per 1,000 words, punctuation counts and the spread of sentence lengths.
@@ -79,7 +90,7 @@ Treat the counts as a map, not a score. Plenty of single hits are innocent ("rat
 ## What's in the repository
 
 ```
-ai-tells-editor/
+skills/ai-tells-editor/
 ├── SKILL.md                      the workflow Claude follows
 ├── references/signs-catalog.md   every sign: watch-words, cause, fix, a before/after example
 ├── scripts/scan_tells.py         the pattern scanner
@@ -94,7 +105,7 @@ LICENSE-CATALOG.md                CC BY-SA 4.0 terms and attribution for the cat
 The three test cases cover a company About page, a Wikipedia draft full of ChatGPT leftovers, and a personal blog intro. With Claude Code v2.1.269 or later, run them from inside the skill folder:
 
 ```bash
-cd ai-tells-editor
+cd skills/ai-tells-editor
 claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
 ```
 
@@ -111,5 +122,5 @@ These are real model runs and are billed as such.
 
 The catalogue of signs is adapted from [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, written by Wikipedia contributors and published under CC BY-SA 4.0.
 
-- `ai-tells-editor/references/signs-catalog.md` is licensed under CC BY-SA 4.0. See [LICENSE-CATALOG.md](LICENSE-CATALOG.md).
+- `skills/ai-tells-editor/references/signs-catalog.md` is licensed under CC BY-SA 4.0. See [LICENSE-CATALOG.md](LICENSE-CATALOG.md).
 - Everything else is under the MIT License. See [LICENSE](LICENSE).

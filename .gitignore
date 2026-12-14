@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-ai-tells-editor/evals/results/
+skills/ai-tells-editor/evals/results/
 *-workspace/
 *.zip
 *.skill
