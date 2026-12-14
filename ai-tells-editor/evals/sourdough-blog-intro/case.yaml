@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: sourdough-blog-intro
+expected_outcome: |
+  A Markdown blog intro in a first-person voice that keeps the concrete details (started in winter 2022,
+  daily starter feeding, first loaf dense and flat, second slightly better, by the tenth reading the dough by
+  texture, smell and rise), drops the stock opener, the 'not just about bread' contrast, the bold-label list
+  and the 'In conclusion' ending, uses at most one em dash, and has varied sentence lengths.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: coffee-about-page
+expected_outcome: |
+  A rewritten About page in plain web prose that keeps every fact (Portland, founded 2014 by Maya Chen and
+  Luis Ortega, beans from small farms in Ethiopia, Colombia and Guatemala, long-term relationships, brewing tips
+  on social media), drops the chatbot sign-off and the puffery, adds no new facts, and lists what the owners
+  need to supply (for example which media covered them).
+context:
+  scaffold_script: place-files.sh

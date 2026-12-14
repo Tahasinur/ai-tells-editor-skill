@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: wikipedia-band-draft
+expected_outcome: |
+  A cleaned wikitext draft with no leaked citation codes, tracking parameters, placeholder citations or
+  chatbot comments; a lead that says what the band is; no unsourced legacy, discourse or praise claims;
+  all facts kept; and a note telling the user which claims need real sources, without inventing any.
+context:
+  scaffold_script: place-files.sh
